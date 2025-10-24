@@ -8,9 +8,8 @@ const StatsPanel = ({ data = [] }) => {
   const totalDistance = data.reduce((sum, trip) => sum + (trip.distance_km || 0), 0);
   const totalFuel = data.reduce((sum, trip) => sum + (trip.fuel_litre || 0), 0);
   const totalOptimizedTrips = data.filter(trip => trip.is_optimized).length;
-  
-  const totalPotentialFuelSavings = data.reduce((sum, trip) => 
-    sum + (trip.fuel_saving_litre || 0), 0
+  const totalPotentialFuelSavings = data.reduce((sum, trip) =>
+    trip.fuel_saving_litre > 0 ? sum + (trip.fuel_saving_litre || 0) : sum, 0
   );
   
   const averageEfficiency = totalTrips > 0

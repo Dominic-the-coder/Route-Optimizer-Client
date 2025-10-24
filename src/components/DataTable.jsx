@@ -93,9 +93,11 @@ const DataTable = ({ data = [], onTripSelect, selectedTrip = null }) => {
               data.map((trip, index) => {
                 const isSelected =
                   selectedTrip && selectedTrip.trip_id === trip.trip_id;
+
+                if (trip.efficiency_score == 0) return null;
                 return (
                   <tr
-                    key={trip.trip_id || index}
+                    key={trip.trip_id || index} 
                     onClick={() => handleRowClick(trip)}
                     className={`cursor-pointer transition-all duration-150 ${
                       isSelected
@@ -124,8 +126,8 @@ const DataTable = ({ data = [], onTripSelect, selectedTrip = null }) => {
                       <div className="text-sm text-slate-600">
                         {trip.duration_min
                           ? `${Math.floor(
-                              trip.duration_min / 60
-                            )}h ${Math.floor(trip.duration_min % 60)}m`
+                              trip.duration_sec / 60
+                            )}h ${Math.floor(trip.duration_sec % 60)}m`
                           : "N/A"}
                       </div>
                     </td>
